@@ -1,11 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/projects", "destination": "/#projects", "permanent": true },
-    { "source": "/activities", "destination": "/#season", "permanent": true },
-    { "source": "/recruit", "destination": "/", "permanent": true },
-    { "source": "/apply", "destination": "/", "permanent": true },
-    { "source": "/faq", "destination": "/", "permanent": true }
+    { "source": "/activities", "destination": "/#plan", "permanent": false },
+    { "source": "/faq", "destination": "/#faq", "permanent": false },
+    { "source": "/recruit", "destination": "/", "permanent": false },
+    { "source": "/apply", "destination": "/", "permanent": false }
   ],
   "headers": [
     {
