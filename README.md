@@ -24,8 +24,8 @@
 
 ---
 
-> **📖 이 사이트를 만든 과정 → [경희대 멋사의 공식 얼굴을 만드는 과정](https://likelion-khu.com/blog/39c765cfdf80)**
-> 무엇을, 왜, 어떻게 만들었는지 — 8명이 직접 기록했습니다.
+> 멋쟁이사자처럼 경희대학교는 2026년 14기를 끝으로 활동을 마쳤습니다. 지금 이 repo는 여섯 팀의 프로젝트를 보여 주는 **정적 사이트**입니다.
+> 로그인, 블로그, 어드민, 백엔드까지 갖춰 운영하던 때의 전체 코드는 [`v1-fullstack`](https://github.com/likelion-khu-official/website/tree/v1-fullstack) 태그에 그대로 있습니다.
 
 ---
 
@@ -83,36 +83,20 @@
 
 ---
 
-## 아키텍처
-
-<div align="center">
-
-![Next.js](https://img.shields.io/badge/Next.js-121212?style=flat-square&logo=next.js&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Oracle Cloud](https://img.shields.io/badge/OCI-F80000?style=flat-square&logo=oracle&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/CI/CD-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-
-</div>
-
-<br/>
-
-모노레포 하나에 전부 들어 있습니다.
+## 구조
 
 ```
-frontend/    화면            Next.js
-backend/     API · 데이터     Spring Boot · SQLite
-infra/       배포 · 운영      OCI · Docker · nginx
-shared/      API 계약         프론트 ↔ 백엔드 단일 진실
-pm/          기획 · 운영
+frontend/    사이트     Next.js 정적 내보내기, Vercel 배포
+pm/          기록       2026년에 사이트를 만들던 때의 기획과 미션
 ```
+
+실행 방법과 내용을 고치는 방법은 [`frontend/README.md`](frontend/README.md)에 있습니다.
 
 <br/>
 
 <div align="center">
 
-<sub>[조직 프로필](https://github.com/likelion-khu-official) · [Blog](https://likelion-khu.com/blog) · [Instagram](https://www.instagram.com/likelion_khu/) · [likelion-khu.com](https://likelion-khu.com)</sub>
+<sub>[조직 프로필](https://github.com/likelion-khu-official) · [Instagram](https://www.instagram.com/likelion_khu/) · [likelion-khu.com](https://likelion-khu.com)</sub>
 
 <br/>
 

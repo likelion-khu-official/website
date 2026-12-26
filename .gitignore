@@ -16,24 +16,7 @@ coverage/
 !.env.example
 !.env.*.example
 
-# Infra — 서버 전용 파일 (gitignore:수동)
-infra/nginx.conf
-infra/nginx.conf.bak*
-infra/data/
-infra/logs/
-infra/.prev_backend_tag_*
 
-# Infra — IAM 그룹/정책/버킷 최소권한 매핑(공개 레포에 "누굴 뚫으면 뭘 얻는지" 지도를 안 남기려고 로컬 전용,
-# 2026-07-27 장찬욱 결정). 인수인계 시 후임자에게 직접 전달.
-infra/docs/iam.md
-
-# Backend — 로컬 SQLite DB
-backend/data/
-*.db
-
-# Backend — 로컬 풀스택 실행 시 어드민 배포 이력 차트용 샘플 데이터 (run-fullstack 스킬 참고)
-backend/deploy-history-local/
-backend/system-metrics-local/
 
 # Logs
 *.log
