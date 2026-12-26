@@ -4,6 +4,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import Footer from '@/components/sections/Footer';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/site';
 import { gremlinTrial } from '@/fonts/gremlin';
+import { pretendardSite } from '@/fonts/pretendard';
 import './globals.css';
 
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
@@ -17,7 +18,7 @@ const jsonLd = {
   name: SITE_NAME,
   alternateName: ['LIKELION KHU'],
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/logo.png`,
+  logo: `${SITE_URL}/icon-512.png`,
   dissolutionDate: '2026-12',
 };
 
@@ -31,10 +32,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
+    url: '/',
     siteName: SITE_NAME,
     title: `LIKELION KHU | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: SITE_NAME }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: { card: 'summary_large_image' },
   robots: { index: isProduction, follow: isProduction },
@@ -46,7 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="ko"
-      className={`${geistMono.variable} ${inter.variable} ${gremlinTrial.variable} h-full antialiased`}
+      className={`${geistMono.variable} ${inter.variable} ${gremlinTrial.variable} ${pretendardSite.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <script
