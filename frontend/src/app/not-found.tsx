@@ -12,12 +12,10 @@ export default function NotFound() {
         <p className="landing-section-kicker">404</p>
         <h1 className="landing-section-title mt-3 break-keep">없는 페이지입니다</h1>
         <p className="landing-section-copy mt-4 max-w-xl break-keep">
-          활동을 마치면서 블로그와 멤버 소개, 모집 페이지를 내렸습니다. 14기가 만든 프로젝트는 그대로 볼 수
-          있습니다.
+          활동을 마치면서 프로젝트와 블로그, 멤버 소개, 모집 페이지를 내렸습니다.
         </p>
-        <div className="mt-6 flex gap-6">
+        <div className="mt-6">
           <BackLink />
-          <BackLink href="/projects">프로젝트 목록</BackLink>
         </div>
       </main>
     </div>
