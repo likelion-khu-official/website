@@ -13,9 +13,10 @@ npm run preview   # out/ 을 로컬에서 확인
 
 ## 내용을 고칠 때
 
-- 프로젝트 문구: `src/data/projects.ts`
-- 링크, 트랙, 연간 일정: `src/data/site.ts`
-- 포스터와 픽토그램: `public/projects/` (`{slug}-front`, `{slug}-about`은 너비 540과 1080 두 벌, `{slug}-mark`는 투명 배경)
+- 프로젝트 문구와 팀 구성: `src/data/projects.ts`
+- FAQ: `src/lib/faq.ts`
+- 첫 화면의 각 섹션: `src/components/sections/`
+- 포스터: `public/projects/` (`{slug}-front`, `{slug}-about`은 너비 540과 1080 두 벌)
 - 공유용 이미지: `public/og-image.png`, `public/og/{slug}.png` (1200×630)
 
 `main`에 머지하면 Vercel이 자동으로 배포합니다. 옛 주소의 리다이렉트는 `vercel.json`에 있습니다.

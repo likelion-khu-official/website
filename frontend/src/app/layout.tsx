@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Anton, Black_Han_Sans } from 'next/font/google';
+import { Geist_Mono, Inter } from 'next/font/google';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import Footer from '@/components/sections/Footer';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/site';
+import { gremlinTrial } from '@/fonts/gremlin';
 import './globals.css';
 
-const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton' });
-const blackHan = Black_Han_Sans({ weight: '400', subsets: ['latin'], variable: '--font-black-han' });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
 
 const isProduction = process.env.VERCEL_ENV === 'production';
 
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ko_KR',
     siteName: SITE_NAME,
-    title: SITE_NAME,
+    title: `LIKELION KHU | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: SITE_NAME }],
   },
@@ -38,17 +40,21 @@ export const metadata: Metadata = {
   robots: { index: isProduction, follow: isProduction },
 };
 
-export const viewport: Viewport = { themeColor: '#ff5000' };
+export const viewport: Viewport = { themeColor: '#131313' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${anton.variable} ${blackHan.variable}`}>
-      <body>
+    <html
+      lang="ko"
+      className={`${geistMono.variable} ${inter.variable} ${gremlinTrial.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <Footer />
       </body>
     </html>
   );
