@@ -32,7 +32,7 @@ export default function Thumbnail() {
         <a
           href="#introduce"
           aria-label="소개 섹션으로 이동"
-          className="hero-scroll-cue absolute bottom-5 left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-3 rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-accent sm:bottom-7"
+          className="hero-scroll-cue absolute bottom-[calc(1.25rem+var(--notice-h))] left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-3 rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-accent sm:bottom-[calc(1.75rem+var(--notice-h))]"
         >
           <span className="whitespace-nowrap">Scroll to explore</span>
           <span aria-hidden className="hero-scroll-arrow text-accent">
