@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NoticeBar from '@/components/NoticeBar';
 
 // 랜딩(Nav)과 하위 페이지 헤더의 통일감을 위한 공용 사이트 헤더.
 // 로고·워드마크·컨테이너 폭·패딩 리듬을 랜딩 Nav와 "같은 값"으로 맞춘다.
@@ -7,6 +8,7 @@ import Link from 'next/link';
 export default function SiteHeader() {
   return (
     <header className="relative z-20">
+      <NoticeBar />
       <div className="mx-auto flex min-h-16 max-w-[1730px] items-center px-5 sm:px-8 lg:px-[clamp(40px,4vw,70px)]">
         <Link
           href="/"
