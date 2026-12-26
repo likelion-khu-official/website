@@ -1,39 +1,21 @@
-# 멋쟁이사자처럼 경희대 공식 사이트 — 프론트엔드
+# likelion-khu.com
 
-Next.js App Router 기반의 공개 사이트와 관리자 화면입니다. 제품 동작의 정본은 [서비스 위키](https://github.com/likelion-khu-official/website/wiki), 화면 구현 원칙은 [`DESIGN.md`](DESIGN.md), API 계약은 [`shared/types`](../shared/types/)에서 확인합니다.
+멋쟁이사자처럼 경희대학교 14기의 프로젝트를 보여 주는 정적 사이트입니다. Next.js로 HTML을 만들어 내보내고(`output: 'export'`), Vercel이 그 파일을 그대로 서빙합니다. 서버, DB, 로그인은 없습니다.
 
-## 로컬 실행
-
-Node.js 20과 npm을 사용합니다.
+## 실행
 
 ```bash
 npm ci
-npm run dev
+npm run dev       # http://localhost:3000
+npm run build     # out/ 에 정적 파일 생성
+npm run preview   # out/ 을 로컬에서 확인
 ```
 
-브라우저에서 <http://localhost:3000>을 엽니다. `/api/*` 요청은 기본적으로 `http://localhost:8081`의 백엔드로 전달됩니다. 다른 백엔드를 쓰려면 `frontend/.env.local`에 다음 값을 둡니다.
+## 내용을 고칠 때
 
-```dotenv
-BACKEND_URL=http://localhost:8080
-```
+- 프로젝트 문구: `src/data/projects.ts`
+- 링크, 트랙, 연간 일정: `src/data/site.ts`
+- 포스터와 픽토그램: `public/projects/` (`{slug}-front`, `{slug}-about`은 너비 540과 1080 두 벌, `{slug}-mark`는 투명 배경)
+- 공유용 이미지: `public/og-image.png`, `public/og/{slug}.png` (1200×630)
 
-페이지는 `src/app/`, 재사용 컴포넌트는 `src/components/`, API 호출은 `src/lib/api.ts`에서 시작합니다.
-
-## 검증
-
-```bash
-npm run lint
-npm run test
-npm run build
-```
-
-브라우저 E2E는 Playwright 브라우저와 별도로 실행 중인 백엔드가 필요합니다.
-
-```bash
-npx playwright install chromium
-npm run test:e2e
-```
-
-## 배포
-
-Vercel이 프론트엔드를 배포합니다. `dev`는 stage, `main`은 prod에 대응하며 백엔드 배포 구조와 운영 주소는 [`pm/docs/ops.md`](../pm/docs/ops.md)를 따릅니다.
+`main`에 머지하면 Vercel이 자동으로 배포합니다. 옛 주소의 리다이렉트는 `vercel.json`에 있습니다.

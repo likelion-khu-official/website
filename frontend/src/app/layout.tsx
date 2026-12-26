@@ -1,135 +1,54 @@
-import type { Metadata } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
-import { gremlinTrial } from "@/fonts/gremlin";
-import Footer from "@/components/sections/Footer";
-import PageViewTracker from "@/components/analytics/PageViewTracker";
-import MemberModalProvider from "@/components/members/MemberModalProvider";
-import { SITE_NAME } from "@/lib/siteName";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import { Anton, Black_Han_Sans } from 'next/font/google';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/site';
+import './globals.css';
 
-const isProduction = process.env.VERCEL_ENV === "production";
+const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton' });
+const blackHan = Black_Han_Sans({ weight: '400', subsets: ['latin'], variable: '--font-black-han' });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const isProduction = process.env.VERCEL_ENV === 'production';
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-// 검색엔진용 사이트 단위 구조화 데이터 — 모든 페이지에 공통으로 노출한다.
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
   name: SITE_NAME,
-  alternateName: ["LIKELION KHU"],
-  url: "https://likelion-khu.com/",
-  logo: "https://likelion-khu.com/favicon.svg",
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  alternateName: ["LIKELION KHU"],
-  url: "https://likelion-khu.com/",
+  alternateName: ['LIKELION KHU'],
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/logo.png`,
+  dissolutionDate: '2026-12',
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://likelion-khu.com"),
-  title: {
-    default: "멋쟁이사자처럼 경희대학교",
-    template: "%s | 멋쟁이사자처럼 경희대학교",
-  },
-  description:
-    "멋쟁이사자처럼 경희대학교 공식 웹사이트. 코딩을 배우고 함께 성장하며, 아이디어를 실제 서비스로 만드는 프로젝트와 활동을 소개합니다.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "멋쟁이사자처럼",
-    "멋쟁이사자처럼 경희대",
-    "LIKELION KHU",
-    "경희대학교",
-    "개발 동아리",
-    "대학생 IT 동아리",
-  ],
-  authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
-  publisher: SITE_NAME,
-  verification: {
-    google: "LNb8vExEsWAZgi-anKmwebNPuUfrvToSq461zpcVroQ",
-  },
+  keywords: ['멋쟁이사자처럼', '멋쟁이사자처럼 경희대', 'LIKELION KHU', '경희대학교', '아이디어톤'],
+  verification: { google: 'LNb8vExEsWAZgi-anKmwebNPuUfrvToSq461zpcVroQ' },
   openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    url: "/",
+    type: 'website',
+    locale: 'ko_KR',
     siteName: SITE_NAME,
-    title: "LIKELION KHU | 멋쟁이사자처럼 경희대학교",
-    description:
-      "코딩을 배우고 함께 성장하며, 아이디어를 실제 서비스로 만드는 멋쟁이사자처럼 경희대학교의 프로젝트와 활동을 만나보세요.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "멋쟁이사자처럼 경희대학교",
-      },
-    ],
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: SITE_NAME }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "LIKELION KHU | 멋쟁이사자처럼 경희대학교",
-    description:
-      "코딩을 배우고 함께 성장하며, 아이디어를 실제 서비스로 만드는 멋쟁이사자처럼 경희대학교 공식 웹사이트.",
-    images: ["/og-image.png"],
-  },
-  robots: isProduction
-    ? {
-        index: true,
-        follow: true,
-        googleBot: {
-          index: true,
-          follow: true,
-          "max-image-preview": "large",
-          "max-snippet": -1,
-          "max-video-preview": -1,
-        },
-      }
-    : {
-        index: false,
-        follow: false,
-      },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: isProduction, follow: isProduction },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: '#ff5000' };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="ko"
-      className={`${geistMono.variable} ${inter.variable} ${gremlinTrial.variable} h-full antialiased`}
-    >
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css"
-        />
+    <html lang="ko" className={`${anton.variable} ${blackHan.variable}`}>
+      <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <PageViewTracker />
-        <MemberModalProvider>{children}</MemberModalProvider>
-        <Footer />
+        {children}
       </body>
     </html>
   );
