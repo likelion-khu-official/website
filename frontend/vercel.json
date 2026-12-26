@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/projects", "destination": "/#projects", "permanent": true },
+    { "source": "/activities", "destination": "/#season", "permanent": true },
+    { "source": "/recruit", "destination": "/", "permanent": true },
+    { "source": "/apply", "destination": "/", "permanent": true },
+    { "source": "/faq", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/projects/(.*).webp",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
+  ]
+}

@@ -1,33 +1,9 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
-const isProduction = process.env.VERCEL_ENV === "production";
-
+// 서버 없이 HTML 파일만 내보낸다. 서버가 필요한 기능(API, 쿠키, 미들웨어)을 추가하면 빌드가 실패한다.
 const nextConfig: NextConfig = {
-  async headers() {
-    if (isProduction) {
-      return [];
-    }
-
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          {
-            key: "X-Robots-Tag",
-            value: "noindex, nofollow",
-          },
-        ],
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${process.env.BACKEND_URL ?? 'http://localhost:8081'}/api/:path*`,
-      },
-    ];
-  },
+  output: 'export',
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
