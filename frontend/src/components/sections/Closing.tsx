@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { INSTAGRAM_URL } from '@/data/site';
 
 export default function Closing() {
   return (
@@ -22,11 +22,13 @@ export default function Closing() {
         </p>
 
         <div className="mt-9 flex w-full justify-center sm:mt-11">
-          <Link
-            href="/projects"
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
             className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-accent px-7 text-[15px] font-semibold text-white outline-none transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#ff6a35] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#171717] sm:px-8 sm:text-base"
           >
-            프로젝트 둘러보기
+            인스타그램에서 활동 보기
             <svg
               aria-hidden
               viewBox="0 0 24 24"
@@ -37,7 +39,7 @@ export default function Closing() {
             >
               <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </Link>
+          </a>
         </div>
       </div>
     </section>
