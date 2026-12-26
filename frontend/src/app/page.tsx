@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Closing from '@/components/Closing';
@@ -50,14 +51,19 @@ function Questions() {
         {projects.map((project) => (
           <li key={project.id}>
             <Link href={`/projects/${project.id}`} className="question-row">
-              <div className="page-x grid gap-3 py-8 md:min-h-[172px] md:grid-cols-[minmax(200px,300px)_minmax(0,1fr)] md:items-center md:gap-10 md:py-6">
+              <div className="page-x grid gap-3 py-8 lg:min-h-[172px] lg:grid-cols-[minmax(200px,300px)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-6">
                 <div>
                   <p className="question-name text-[32px] leading-none sm:text-[40px]">{project.title}</p>
                   <p className="mt-2 text-[15px] text-white/60">팀 {project.team}</p>
                 </div>
-                <p className="max-w-[22em] text-balance break-keep pr-24 text-[21px] font-medium leading-[1.45] text-white sm:text-[28px] md:pr-0 lg:text-[32px]">
-                  {project.question}
-                </p>
+                <div
+                  className="question-text"
+                  style={{ '--mark-width': `${Math.round((project.mark.width / project.mark.height) * 132)}px` } as CSSProperties}
+                >
+                  <p className="max-w-[22em] text-balance break-keep text-[21px] font-medium leading-[1.45] text-white sm:text-[28px] lg:text-[32px]">
+                    {project.question}
+                  </p>
+                </div>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
