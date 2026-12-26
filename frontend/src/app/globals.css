@@ -157,19 +157,26 @@ body {
 
 .question-mark {
   position: absolute;
+  top: 24px;
   right: 0;
-  top: 50%;
-  height: 132px;
   width: auto;
-  transform: translateY(-50%);
+  max-width: 32vw;
+  height: 72px;
+  object-fit: contain;
+  object-position: right center;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 1024px) {
   .question-mark {
-    height: 72px;
-    top: auto;
-    bottom: 20px;
-    transform: none;
+    top: 50%;
+    max-width: none;
+    height: 132px;
+    transform: translateY(-50%);
+  }
+
+  /* 질문이 픽토그램 자리로 들어가지 않게 그림 너비만큼 비운다. */
+  .question-text {
+    padding-right: calc(var(--mark-width) + 24px);
   }
 }
 
