@@ -8,6 +8,8 @@
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   /* 고정 네비 실제 높이(min-h-16 = 64px + 1px 보더). */
   --nav-h: 65px;
+  /* 맨 위 활동 종료 안내 띠의 높이. */
+  --notice-h: 44px;
 }
 
 html {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
+import NoticeBar from '@/components/NoticeBar';
 import HomeMotion from '@/components/HomeMotion';
 import Thumbnail from '@/components/sections/Thumbnail';
 import Introduce from '@/components/sections/Introduce';
@@ -25,6 +26,7 @@ export default function Home() {
       >
         본문 바로가기
       </a>
+      <NoticeBar href="/projects" />
       <Nav />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Thumbnail />
